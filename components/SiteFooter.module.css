@@ -1,0 +1,142 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  background: #141416;
+  color: #f6f6f7;
+  padding-top: 68px;
+}
+
+.topGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  padding-bottom: 48px;
+}
+
+.brandBlock {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+
+.brandLine {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 620;
+}
+
+.brandText {
+  max-width: 42ch;
+  margin: 0;
+  color: #cbc6b9;
+  font-size: 15px;
+}
+
+.clock {
+  color: #cbc6b9;
+  font-size: 12px;
+}
+
+.linksGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 20px;
+}
+
+.linkGroupTitle {
+  display: block;
+  margin-bottom: 14px;
+  color: #989f9b;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.linkList {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linkList a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: #cbc6b9;
+  font-size: 15px;
+  transition: color 0.2s var(--ease-out);
+}
+
+.linkList a:hover {
+  color: #ffd97d;
+}
+
+.networkBand {
+  position: relative;
+  margin: 0 auto 18px;
+  padding: 0 0 8px;
+}
+
+.networkSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wordmarkWrap {
+  overflow: hidden;
+  border-top: 1px solid #2a2a31;
+  padding-top: 24px;
+}
+
+.wordmark {
+  margin: 0 0 -0.16em -0.05em;
+  color: #f6f6f7;
+  font-size: 12.5vw;
+  font-weight: 590;
+  line-height: 0.88;
+  letter-spacing: -0.072em;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.bottomBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 20px 0 max(24px, env(safe-area-inset-bottom));
+  border-top: 1px solid #2a2a31;
+  background: #141416;
+  color: #989f9b;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.bottomBar a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: #cbc6b9;
+}
+
+.bottomBar a:hover {
+  color: #ffd97d;
+}
+
+@media (min-width: 1024px) {
+  .topGrid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .linksGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
