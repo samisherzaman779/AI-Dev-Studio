@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import { ArrowUpRight, Check, Copy, Download, Mail, Send } from 'lucide-react';
+import { Check, Copy, Download, Send } from 'lucide-react';
 import { STUDIO_EMAIL } from '@/data/studio';
 import { SERVICE_EVENT } from './ServicesSection';
 import styles from './ScopePlanner.module.css';
@@ -75,6 +75,9 @@ export function ScopePlanner() {
   const [emailCopied, setEmailCopied] = useState(false);
   const [brief, setBrief] = useState<{ reference: string; text: string } | null>(null);
   const [notice, setNotice] = useState('');
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState('');
+  const [sent, setSent] = useState(false);
 
   const resultRef = useRef<HTMLDivElement>(null);
   const resultTitleRef = useRef<HTMLHeadingElement>(null);
@@ -228,17 +231,13 @@ export function ScopePlanner() {
 
     const reference = `ADS-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
     setBrief({ reference, text: buildBriefText(reference) });
+    setSent(false);
+    setSendError('');
     window.setTimeout(() => {
       resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       resultTitleRef.current?.focus({ preventScroll: true });
     }, 40);
   };
-
-  const mailtoHref = useMemo(() => {
-    if (!brief) return `mailto:${STUDIO_EMAIL}`;
-    const subject = `Project inquiry [${brief.reference}] — ${name.trim() || 'New project'}`;
-    return `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(brief.text)}`;
-  }, [brief, name]);
 
   const downloadBrief = () => {
     if (!brief) return;
@@ -258,6 +257,36 @@ export function ScopePlanner() {
     if (!brief) return;
     await copyText(brief.text);
     setNotice('Full project brief copied to clipboard.');
+  };
+
+  const sendBrief = async () => {
+    if (!brief || sending) return;
+    setSending(true);
+    setSendError('');
+    setSent(false);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          company,
+          reference: brief.reference,
+          brief: brief.text,
+        }),
+      });
+      const data = (await response.json().catch(() => null)) as { error?: string } | null;
+      if (!response.ok) {
+        throw new Error(data?.error ?? 'Could not send the brief.');
+      }
+      setSent(true);
+      setNotice('Brief sent to the studio — we aim to reply within 1–2 business days.');
+    } catch (error) {
+      setSendError(error instanceof Error ? error.message : 'Something went wrong.');
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -541,7 +570,7 @@ export function ScopePlanner() {
                   <Send size={16} aria-hidden="true" />
                 </button>
                 <p className={styles.localDisclosure}>
-                  Nothing is stored or sent automatically. Review, copy, download, or open in your email app.
+                  Nothing is stored or sent until you press send. Review the brief, then send, copy, or download it.
                 </p>
               </div>
             </form>
@@ -556,14 +585,18 @@ export function ScopePlanner() {
                   Your brief is packaged and ready to share.
                 </h3>
                 <p className={styles.resultText}>
-                  Send it to <strong style={{ color: '#f6f6f7' }}>{STUDIO_EMAIL}</strong> using your email app, or copy/download it to share through your preferred channel.
+                  Send it straight to <strong style={{ color: '#f6f6f7' }}>{STUDIO_EMAIL}</strong>, or copy/download it to share through your preferred channel.
                 </p>
                 <div className={styles.resultActions}>
-                  <a href={mailtoHref} className={`${styles.actionBtn} ${styles.actionBtnPrimary}`}>
-                    <Mail size={16} aria-hidden="true" />
-                    Open email draft
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
+                  <button
+                    type="button"
+                    className={`${styles.actionBtn} ${styles.actionBtnPrimary}`}
+                    onClick={sendBrief}
+                    disabled={sending || sent}
+                  >
+                    {sent ? <Check size={16} aria-hidden="true" /> : <Send size={15} aria-hidden="true" />}
+                    {sending ? 'Sending…' : sent ? 'Sent to studio' : 'Send brief to studio'}
+                  </button>
                   <button type="button" className={styles.actionBtn} onClick={copyBrief}>
                     <Copy size={15} aria-hidden="true" />
                     Copy brief
@@ -573,6 +606,11 @@ export function ScopePlanner() {
                     Download .txt
                   </button>
                 </div>
+                {sendError && (
+                  <p className={styles.error} role="alert">
+                    {sendError}
+                  </p>
+                )}
                 {notice && (
                   <p className={styles.notice} role="status">
                     {notice}

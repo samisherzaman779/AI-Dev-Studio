@@ -1,4 +1,4 @@
-export const STUDIO_EMAIL = 'hello@aidevstudio.dev';
+export const STUDIO_EMAIL = 'agent.ai.dev.studio@gmail.com';
 
 export type NodeTone = 'blue' | 'yellow' | 'teal' | 'pink' | 'green' | 'orange';
 

@@ -1,22 +1,23 @@
+import Link from 'next/link';
 import { BrandMark } from './BrandMark';
 import { StudioClock } from './StudioClock';
 import { STUDIO_EMAIL } from '@/data/studio';
 import styles from './SiteFooter.module.css';
 
 const footerLinks = [
-  { href: '#services', label: 'Services' },
-  { href: '#work', label: 'Blueprints' },
-  { href: '#process', label: 'Process' },
-  { href: '#stack', label: 'Technology stack' },
-  { href: '#faq', label: 'FAQ' },
+  { href: '/#services', label: 'Services' },
+  { href: '/#work', label: 'Blueprints' },
+  { href: '/#process', label: 'Process' },
+  { href: '/#stack', label: 'Technology stack' },
+  { href: '/#faq', label: 'FAQ' },
 ];
 
 const serviceLinks = [
-  { href: '#service-trigger-agents', label: 'AI agents' },
-  { href: '#service-trigger-chatbots', label: 'Custom chatbots' },
-  { href: '#service-trigger-rag', label: 'RAG systems' },
-  { href: '#service-trigger-automation', label: 'Workflow automation' },
-  { href: '#service-trigger-python-ml', label: 'Python & APIs' },
+  { href: '/#service-trigger-agents', label: 'AI agents' },
+  { href: '/#service-trigger-chatbots', label: 'Custom chatbots' },
+  { href: '/#service-trigger-rag', label: 'RAG systems' },
+  { href: '/#service-trigger-automation', label: 'Workflow automation' },
+  { href: '/#service-trigger-python-ml', label: 'Python & APIs' },
 ];
 
 export function SiteFooter() {
@@ -24,10 +25,10 @@ export function SiteFooter() {
     <footer className={styles.footer}>
       <div className={`site-container ${styles.topGrid}`}>
         <div className={styles.brandBlock}>
-          <a href="#top" className={styles.brandLine} aria-label="AI Dev Studio back to top">
+          <Link href="/#top" className={styles.brandLine} aria-label="AI Dev Studio back to top">
             <BrandMark size={40} />
             <span>AI Dev Studio</span>
-          </a>
+          </Link>
           <p className={styles.brandText}>
             AI-powered software development, machine learning, and business automation—engineered for production, designed for real teams.
           </p>
@@ -42,7 +43,7 @@ export function SiteFooter() {
             <ul className={styles.linkList}>
               {footerLinks.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href}>{link.label}</a>
+                  <Link href={link.href}>{link.label}</Link>
                 </li>
               ))}
             </ul>
@@ -52,7 +53,7 @@ export function SiteFooter() {
             <ul className={styles.linkList}>
               {serviceLinks.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href}>{link.label}</a>
+                  <Link href={link.href}>{link.label}</Link>
                 </li>
               ))}
             </ul>
@@ -64,10 +65,13 @@ export function SiteFooter() {
                 <a href={`mailto:${STUDIO_EMAIL}`}>{STUDIO_EMAIL}</a>
               </li>
               <li>
-                <a href="#contact">Project planner</a>
+                <Link href="/contact">Contact the studio</Link>
               </li>
               <li>
-                <a href="#top">Back to top ↑</a>
+                <Link href="/#contact">Project planner</Link>
+              </li>
+              <li>
+                <Link href="/#top">Back to top ↑</Link>
               </li>
             </ul>
           </div>
@@ -109,7 +113,7 @@ export function SiteFooter() {
       <div className="site-container">
         <div className={styles.bottomBar}>
           <span>© 2026 AI DEV STUDIO. ALL RIGHTS RESERVED.</span>
-          <a href="#top">BACK TO TOP ↑</a>
+          <Link href="/#top">BACK TO TOP ↑</Link>
         </div>
       </div>
     </footer>

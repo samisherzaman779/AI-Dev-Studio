@@ -1,0 +1,265 @@
+.hero {
+  position: relative;
+  padding: 132px 0 56px;
+  background: #191919;
+  color: #f6f6f7;
+}
+
+.topRule {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  margin-bottom: 44px;
+  border-top: 1px solid #41414e;
+  color: #cbc6b9;
+}
+
+.headerGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  margin-bottom: 44px;
+}
+
+.title {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2.5rem, 5.6vw, 5rem);
+  font-weight: 560;
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.lead {
+  max-width: 50ch;
+  margin: 0;
+  align-self: end;
+  color: #cbc6b9;
+  font-size: 18px;
+  line-height: 1.62;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #2a2a31;
+}
+
+.fact {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid #2a2a31;
+}
+
+.factLabel {
+  color: #989f9b;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.factValue {
+  color: #f6f6f7;
+  font-size: 15px;
+  font-weight: 540;
+}
+
+.body {
+  padding: 8px 0 96px;
+  background: #191919;
+  color: #f6f6f7;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+
+.infoCol {
+  align-self: start;
+}
+
+.blockTitle {
+  display: block;
+  margin-bottom: 14px;
+  color: #989f9b;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.steps {
+  display: grid;
+  margin: 0 0 34px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid #2a2a31;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 10px;
+  padding: 18px 0;
+  border-bottom: 1px solid #2a2a31;
+}
+
+.stepNo {
+  padding-top: 3px;
+  color: #ffd97d;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.stepTitle {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 17px;
+  font-weight: 570;
+}
+
+.stepText {
+  margin: 0;
+  color: #cbc6b9;
+  font-size: 14px;
+  line-height: 1.58;
+}
+
+.inclusions {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 34px;
+  padding: 0;
+  list-style: none;
+  counter-reset: inclusion;
+}
+
+.inclusion {
+  position: relative;
+  padding-left: 26px;
+  color: #cbc6b9;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.inclusion::before {
+  content: "▸";
+  position: absolute;
+  left: 6px;
+  color: #ffd97d;
+}
+
+.note {
+  padding: 20px;
+  border: 1px solid #41414e;
+  border-radius: 16px;
+  background: #1b1b20;
+}
+
+.noteLabel {
+  display: block;
+  margin-bottom: 8px;
+  color: #ffd97d;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.noteText {
+  margin: 0 0 14px;
+  color: #cbc6b9;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.noteLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: #ffd97d;
+  font-size: 14px;
+  font-weight: 560;
+  border-bottom: 1px solid rgba(255, 217, 125, 0.4);
+}
+
+.noteLink:hover {
+  border-bottom-color: #ffd97d;
+}
+
+.formCol {
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 24px;
+  }
+
+  .fact {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    padding: 152px 0 68px;
+  }
+
+  .headerGrid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 56px;
+  }
+
+  .title {
+    grid-column: 1 / span 7;
+  }
+
+  .lead {
+    grid-column: 8 / span 5;
+  }
+
+  .layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 42px;
+  }
+
+  .infoCol {
+    position: sticky;
+    top: 108px;
+    grid-column: 1 / span 4;
+  }
+
+  .formCol {
+    grid-column: 5 / span 8;
+  }
+}

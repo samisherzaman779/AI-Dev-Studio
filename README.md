@@ -29,8 +29,9 @@ npm start       # Serves dist/ on port 3000 (or PORT)
 
 ## Configure before going live
 
-- Update `STUDIO_EMAIL` in `data/studio.ts` with your studio inbox. It is used in the direct email links and the project planner's email draft handoff.
-- The project planner runs entirely in the browser: it validates inputs, estimates a non-binding timeline/team shape, and produces a downloadable/copyable brief and pre-filled `mailto:` draft. No inquiry is silently stored or sent.
+- Update `STUDIO_EMAIL` in `data/studio.ts` with your studio inbox. It is used in the direct email links and as the default destination for planner inquiries.
+- The project planner runs in the browser: it validates inputs, estimates a non-binding timeline/team shape, and produces a downloadable/copyable brief. Pressing **Send brief to studio** posts it to the `/api/contact` route, which delivers it over SMTP (no database, nothing stored). Configure `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` and `MAIL_FROM` — see `.env.example`.
+- `/contact` and the planner share that route. The message body is rendered by `lib/email.ts` into a terminal-style HTML email (plus a plain-text fallback); unless `MAIL_AUTO_REPLY=false`, the sender also receives a branded confirmation with their reference number.
 - Metadata, page title, and SEO keywords live in `app/layout.tsx`. Site content is centralized in `data/studio.ts`.
 
 ## Stack and techniques

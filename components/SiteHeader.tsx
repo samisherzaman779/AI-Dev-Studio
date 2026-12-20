@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { SplitButton } from './SplitButton';
@@ -100,27 +101,27 @@ export function SiteHeader() {
     <>
       <div className={`${styles.headerWrap} ${hidden ? styles.headerWrapHidden : ''}`}>
         <header className={`site-container ${styles.header}`} aria-label="Primary">
-          <a href="#top" className={styles.brand} aria-label="AI Dev Studio home">
+          <Link href="/" className={styles.brand} aria-label="AI Dev Studio home">
             <BrandMark />
             <span>
               AI DEV <span className={styles.brandSub}>STUDIO</span>
             </span>
-          </a>
+          </Link>
 
           <nav className={styles.desktopNav} aria-label="Main navigation">
             {navItems.map((item) => (
-              <a
+              <Link
                 key={item.id}
-                href={`#${item.id}`}
+                href={`/#${item.id}`}
                 className={`${styles.navLink} ${active === item.id ? styles.navLinkActive : ''}`}
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
           <div className={styles.headerRight}>
-            <SplitButton href="#contact" className={styles.cta} ariaLabel="Start a project — jump to project planner">
+            <SplitButton href="/contact" className={styles.cta} ariaLabel="Start a project — jump to project planner">
               Start a project
             </SplitButton>
             <button
@@ -178,15 +179,15 @@ export function SiteHeader() {
             </div>
             <nav className={styles.drawerLinks} aria-label="Mobile navigation">
               {navItems.map((item, index) => (
-                <a key={item.id} href={`#${item.id}`} className={styles.drawerLink} onClick={closeMenu}>
+                <Link key={item.id} href={`/#${item.id}`} className={styles.drawerLink} onClick={closeMenu}>
                   <span>{item.label}</span>
                   <span className="mono" aria-hidden="true">
                     0{index + 1}
                   </span>
-                </a>
+                </Link>
               ))}
             </nav>
-            <SplitButton href="#contact" className={styles.drawerCta} onClick={closeMenu}>
+            <SplitButton href="/contact" className={styles.drawerCta} onClick={closeMenu}>
               Start a project
             </SplitButton>
             <p className={`mono ${styles.drawerMeta}`}>REMOTE STUDIO · WORKING WORLDWIDE</p>
