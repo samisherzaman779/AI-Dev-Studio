@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import { ChatWidget } from '@/components/ChatWidget';
+import { SectionScroll } from '@/components/SectionScroll';
 import './globals.css';
 
 const geist = Geist({
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
       <body>
         {children}
+        <SectionScroll />
         <ChatWidget />
       </body>
     </html>

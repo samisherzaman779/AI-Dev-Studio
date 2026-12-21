@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { ArrowRight, Check, Plus } from 'lucide-react';
 import { services } from '@/data/studio';
 import { SplitButton } from './SplitButton';
@@ -46,7 +47,7 @@ export function ServicesSection() {
               ))}
             </ul>
 
-            <SplitButton href="#contact" variant="dark">
+            <SplitButton href="/planner" variant="dark">
               Build with our team
             </SplitButton>
           </div>
@@ -103,14 +104,15 @@ export function ServicesSection() {
                             <p className={styles.stackLine}>{service.stack.join(' · ')}</p>
                             <p className={styles.timeline}>{service.timeline}</p>
                             <p className={styles.outcome}>{service.outcome}</p>
-                            <a
-                              href="#contact"
+                            <Link
+                              href="/planner"
+                              scroll={false}
                               className={styles.discussLink}
                               onClick={() => chooseServiceForContact(service.id, service.shortTitle)}
                             >
                               Discuss {service.shortTitle}
                               <ArrowRight size={16} aria-hidden="true" />
-                            </a>
+                            </Link>
                           </div>
                         </div>
                       </div>

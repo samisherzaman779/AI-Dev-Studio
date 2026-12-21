@@ -5,19 +5,19 @@ import { STUDIO_EMAIL } from '@/data/studio';
 import styles from './SiteFooter.module.css';
 
 const footerLinks = [
-  { href: '/#services', label: 'Services' },
-  { href: '/#work', label: 'Blueprints' },
-  { href: '/#process', label: 'Process' },
-  { href: '/#stack', label: 'Technology stack' },
-  { href: '/#faq', label: 'FAQ' },
+  { href: '/services', label: 'Services' },
+  { href: '/work', label: 'Blueprints' },
+  { href: '/process', label: 'Process' },
+  { href: '/stack', label: 'Technology stack' },
+  { href: '/faq', label: 'FAQ' },
 ];
 
 const serviceLinks = [
-  { href: '/#service-trigger-agents', label: 'AI agents' },
-  { href: '/#service-trigger-chatbots', label: 'Custom chatbots' },
-  { href: '/#service-trigger-rag', label: 'RAG systems' },
-  { href: '/#service-trigger-automation', label: 'Workflow automation' },
-  { href: '/#service-trigger-python-ml', label: 'Python & APIs' },
+  { href: '/services', label: 'AI agents' },
+  { href: '/services', label: 'Custom chatbots' },
+  { href: '/services', label: 'RAG systems' },
+  { href: '/services', label: 'Workflow automation' },
+  { href: '/services', label: 'Python & APIs' },
 ];
 
 export function SiteFooter() {
@@ -25,7 +25,7 @@ export function SiteFooter() {
     <footer className={styles.footer}>
       <div className={`site-container ${styles.topGrid}`}>
         <div className={styles.brandBlock}>
-          <Link href="/#top" className={styles.brandLine} aria-label="AI Dev Studio back to top">
+          <Link href="/" className={styles.brandLine} aria-label="AI Dev Studio back to top">
             <BrandMark size={40} />
             <span>AI Dev Studio</span>
           </Link>
@@ -43,7 +43,9 @@ export function SiteFooter() {
             <ul className={styles.linkList}>
               {footerLinks.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href}>{link.label}</Link>
+                  <Link href={link.href} scroll={false}>
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -53,7 +55,9 @@ export function SiteFooter() {
             <ul className={styles.linkList}>
               {serviceLinks.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href}>{link.label}</Link>
+                  <Link href={link.href} scroll={false}>
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -68,10 +72,12 @@ export function SiteFooter() {
                 <Link href="/contact">Contact the studio</Link>
               </li>
               <li>
-                <Link href="/#contact">Project planner</Link>
+                <Link href="/planner" scroll={false}>
+                  Project planner
+                </Link>
               </li>
               <li>
-                <Link href="/#top">Back to top ↑</Link>
+                <Link href="/">Back to top ↑</Link>
               </li>
             </ul>
           </div>
@@ -107,13 +113,23 @@ export function SiteFooter() {
       </div>
 
       <div className={`site-container ${styles.wordmarkWrap}`} aria-hidden="true">
-        <div className={styles.wordmark}>AI DEV STUDIO</div>
+        <svg
+          className={styles.wordmark}
+          viewBox="0 0 1000 124"
+          preserveAspectRatio="xMidYMid meet"
+          role="presentation"
+          focusable="false"
+        >
+          <text x="0" y="120" textLength="1000" lengthAdjust="spacing">
+            AI DEV STUDIO
+          </text>
+        </svg>
       </div>
 
       <div className="site-container">
         <div className={styles.bottomBar}>
           <span>© 2026 AI DEV STUDIO. ALL RIGHTS RESERVED.</span>
-          <Link href="/#top">BACK TO TOP ↑</Link>
+          <Link href="/">BACK TO TOP ↑</Link>
         </div>
       </div>
     </footer>

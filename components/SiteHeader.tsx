@@ -8,10 +8,10 @@ import { SplitButton } from './SplitButton';
 import styles from './SiteHeader.module.css';
 
 const navItems = [
-  { id: 'services', label: 'Services' },
-  { id: 'work', label: 'Blueprints' },
-  { id: 'process', label: 'Process' },
-  { id: 'stack', label: 'Stack' },
+  { id: 'services', href: '/services', label: 'Services' },
+  { id: 'work', href: '/work', label: 'Blueprints' },
+  { id: 'process', href: '/process', label: 'Process' },
+  { id: 'stack', href: '/stack', label: 'Stack' },
 ];
 
 export function SiteHeader() {
@@ -112,7 +112,8 @@ export function SiteHeader() {
             {navItems.map((item) => (
               <Link
                 key={item.id}
-                href={`/#${item.id}`}
+                href={item.href}
+                scroll={false}
                 className={`${styles.navLink} ${active === item.id ? styles.navLinkActive : ''}`}
               >
                 {item.label}
@@ -179,7 +180,7 @@ export function SiteHeader() {
             </div>
             <nav className={styles.drawerLinks} aria-label="Mobile navigation">
               {navItems.map((item, index) => (
-                <Link key={item.id} href={`/#${item.id}`} className={styles.drawerLink} onClick={closeMenu}>
+                <Link key={item.id} href={item.href} scroll={false} className={styles.drawerLink} onClick={closeMenu}>
                   <span>{item.label}</span>
                   <span className="mono" aria-hidden="true">
                     0{index + 1}

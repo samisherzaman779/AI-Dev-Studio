@@ -42,10 +42,10 @@ export function HeroSection() {
             </p>
 
             <div className={styles.actions}>
-              <SplitButton href="#contact" variant="primary">
+              <SplitButton href="/planner" variant="primary">
                 Scope your project
               </SplitButton>
-              <SplitButton href="#services" variant="outline-dark">
+              <SplitButton href="/services" variant="outline-dark">
                 Explore capabilities
               </SplitButton>
             </div>

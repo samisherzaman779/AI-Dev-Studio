@@ -16,6 +16,64 @@ function readString(value: unknown, max: number) {
   return typeof value === 'string' ? value.trim().slice(0, max) : '';
 }
 
+const DISCORD_COLOR = 0xffd97d;
+const DISCORD_FIELD_LIMIT = 1024;
+const DISCORD_DESC_LIMIT = 3800;
+
+function clip(value: string, max: number) {
+  return value.length > max ? `${value.slice(0, max - 1)}…` : value;
+}
+
+async function notifyDiscord(input: {
+  name: string;
+  email: string;
+  company: string;
+  reference: string;
+  brief: string;
+  submittedAt: string;
+}) {
+  const webhook = process.env.DISCORD_WEBHOOK_URL?.trim();
+  if (!webhook) return;
+
+  const description = `\`\`\`\n${clip(input.brief.replace(/```/g, '``'), DISCORD_DESC_LIMIT)}\n\`\`\``;
+
+  try {
+    const response = await fetch(webhook, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        username: 'AI Dev Studio',
+        embeds: [
+          {
+            title: input.reference ? `New inquiry · ${input.reference}` : 'New inquiry',
+            color: DISCORD_COLOR,
+            description,
+            fields: [
+              {
+                name: 'From',
+                value: clip(`${input.name} <${input.email}>`, DISCORD_FIELD_LIMIT),
+                inline: false,
+              },
+              { name: 'Company', value: clip(input.company || '—', DISCORD_FIELD_LIMIT), inline: true },
+              { name: 'Reference', value: clip(input.reference || '—', DISCORD_FIELD_LIMIT), inline: true },
+              { name: 'Received', value: clip(input.submittedAt, DISCORD_FIELD_LIMIT), inline: true },
+            ],
+            footer: { text: 'AI Dev Studio · contact form' },
+            timestamp: new Date().toISOString(),
+          },
+        ],
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+
+    if (!response.ok) {
+      console.error('[notify] Discord webhook responded with', response.status);
+    }
+  } catch (error) {
+    console.error('[notify] Discord webhook failed:', error instanceof Error ? error.message : error);
+  }
+}
+
 export async function POST(request: NextRequest) {
   const host = process.env.SMTP_HOST?.trim();
   const port = Number(process.env.SMTP_PORT ?? 587);
@@ -70,6 +128,10 @@ export async function POST(request: NextRequest) {
     socketTimeout: 15000,
   });
 
+  // Fire the Discord notification in parallel with the email so an SMTP outage
+  // still pings the studio. It is best-effort and never rejects.
+  const discord = notifyDiscord({ name, email, company, reference, brief, submittedAt });
+
   try {
     await transporter.sendMail({
       from,
@@ -80,10 +142,13 @@ export async function POST(request: NextRequest) {
       html: inquiry.html,
     });
   } catch (error) {
+    await discord;
     return fail('Could not send the email. Check the SMTP credentials.', 502, {
       detail: error instanceof Error ? error.message : undefined,
     });
   }
+
+  await discord;
 
   if (autoReply) {
     // Best-effort confirmation to the sender; a failure here must not fail the inquiry.

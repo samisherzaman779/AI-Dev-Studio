@@ -96,14 +96,18 @@
 }
 
 .wordmark {
-  margin: 0 0 -0.16em -0.05em;
+  display: block;
+  width: 100%;
+  height: auto;
   color: #f6f6f7;
-  font-size: 12.5vw;
+  font-family: var(--font-sans);
+  font-size: 162px;
   font-weight: 590;
-  line-height: 0.88;
   letter-spacing: -0.072em;
-  white-space: nowrap;
-  user-select: none;
+}
+
+.wordmark text {
+  fill: currentColor;
 }
 
 .bottomBar {

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import type { CSSProperties } from 'react';
+import Link from 'next/link';
 import { ArrowUpRight, MessageSquarePlus } from 'lucide-react';
 import { blueprints, type NodeTone } from '@/data/studio';
 import { chooseServiceForContact } from './ServicesSection';
@@ -151,10 +152,10 @@ export function BlueprintsSection() {
 
                 <div className={styles.stackRow}>
                   <span className={styles.stackList}>{active.stack.join(' · ')}</span>
-                  <a href="#contact" className={styles.ctaLink} onClick={startBlueprint}>
+                  <Link href="/planner" scroll={false} className={styles.ctaLink} onClick={startBlueprint}>
                     <MessageSquarePlus size={16} aria-hidden="true" />
                     Build a version for us
-                  </a>
+                  </Link>
                 </div>
               </div>
             </article>

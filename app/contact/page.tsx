@@ -118,7 +118,7 @@ export default function ContactPage() {
                     The project planner on the home page turns your answers into a downloadable brief with an indicative
                     timeline and team shape, then sends it here for you.
                   </p>
-                  <Link href="/#contact" className={styles.noteLink}>
+                  <Link href="/planner" scroll={false} className={styles.noteLink}>
                     Open the project planner
                   </Link>
                 </div>
