@@ -16,8 +16,7 @@ type Status = 'idle' | 'streaming' | 'error';
 const GREETING: Message = {
   id: 'greeting',
   role: 'assistant',
-  content:
-    "Hi — I'm the AI Dev Studio assistant, running on Groq. Ask about agentic AI, RAG, custom chatbots or automation, and I'll help you scope it.",
+  content: "Hi — I'm the studio assistant. What are you looking to build?",
 };
 
 const STARTERS = [
