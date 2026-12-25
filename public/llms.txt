@@ -1,0 +1,36 @@
+# AI Dev Studio
+
+> AI Dev Studio is a remote AI engineering studio working worldwide to design, build, and ship production-ready agentic AI systems, RAG pipelines, custom chatbots, workflow automation, Python backends, web scraping, and API integrations.
+
+## Primary Pages
+
+- [Home](https://ai-dev-studio-roan.vercel.app/): Overview, interactive Agent Lab simulator, 6 core AI engineering services, 3 reference architecture blueprints, delivery process, technology stack, FAQs, and project scope planner.
+- [Contact](https://ai-dev-studio-roan.vercel.app/contact): Send a project brief directly to the engineering team for architecture direction, phased milestones, and transparent commercial range.
+
+## Core Services
+
+- **Agentic AI Development**: Tool-using and multi-agent architectures (LangGraph, MCP, Temporal), human-in-the-loop approval flows, tracing, eval suites, and cost guardrails. Typical pilot: 3–5 weeks.
+- **Custom Chatbots**: Web, WhatsApp, Slack, Teams, and voice assistants connected to live CRM, helpdesk, and business APIs with safety and escalation guardrails. Typical launch: 3–6 weeks.
+- **RAG Systems**: Document ingestion, OCR, hybrid vector + keyword retrieval (pgvector, Qdrant, Elasticsearch), reranking, ACL-aware search, verifiable citations, and hallucination evals. Typical launch: 4–7 weeks.
+- **Workflow & Business Automation**: Document extraction and reconciliation, approval queues, ERP/CRM/billing automation, retries, and observability (Python, Temporal, Celery, n8n, PostgreSQL). Typical rollout: 3–8 weeks.
+- **Python Development & ML**: FastAPI microservices, predictive ML, recommendation systems, ETL/ELT pipelines, model serving, caching, and performance tuning. Scoped per milestone.
+- **Web Scraping & API Integration**: Compliant Playwright/Scrapy crawler fleets, schema validation, REST/GraphQL/webhook integrations, scheduled syncs, and real-time event pipelines. Typical setup: 2–6 weeks.
+
+## Reference Blueprints
+
+- **Support Resolution Copilot**: Policy RAG + action-taking AI agent for customer operations (target p95 < 2.5s first response, 100% traced replies).
+- **Document Operations Engine**: Automated PDF/email extraction, 3-way PO matching, exception desk approvals, and idempotent ERP posting.
+- **Market Signal Graph**: Respectful web scraping fleet + entity resolution + citation-first research agent delivering structured briefs.
+
+## Engagement Models
+
+- **Architecture Sprint**: 1–2 weeks, fixed scope.
+- **Production Build**: 4–12 weeks, milestone based.
+- **Embedded AI Pod**: Monthly, flexible cadence.
+
+## Contact
+
+- Email: agent.ai.dev.studio@gmail.com
+- Website: https://ai-dev-studio-roan.vercel.app
+- Contact form: https://ai-dev-studio-roan.vercel.app/contact
+- Delivery model: Remote, working worldwide (reply window: 1–2 business days)

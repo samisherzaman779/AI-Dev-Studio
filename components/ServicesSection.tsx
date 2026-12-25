@@ -79,44 +79,43 @@ export function ServicesSection() {
                       </button>
                     </h3>
 
-                    {isOpen && (
-                      <div
-                        id={`service-panel-${service.id}`}
-                        role="region"
-                        aria-labelledby={`service-trigger-${service.id}`}
-                        className={styles.panel}
-                      >
-                        <p className={styles.description}>{service.description}</p>
-                        <div className={styles.detailGrid}>
-                          <div>
-                            <span className={styles.detailLabel}>What we deliver</span>
-                            <ul className={styles.deliverables}>
-                              {service.deliverables.map((item) => (
-                                <li key={item}>
-                                  <Check size={15} aria-hidden="true" />
-                                  <span>{item}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                          <div>
-                            <span className={styles.detailLabel}>Typical stack & timing</span>
-                            <p className={styles.stackLine}>{service.stack.join(' · ')}</p>
-                            <p className={styles.timeline}>{service.timeline}</p>
-                            <p className={styles.outcome}>{service.outcome}</p>
-                            <Link
-                              href="/planner"
-                              scroll={false}
-                              className={styles.discussLink}
-                              onClick={() => chooseServiceForContact(service.id, service.shortTitle)}
-                            >
-                              Discuss {service.shortTitle}
-                              <ArrowRight size={16} aria-hidden="true" />
-                            </Link>
-                          </div>
+                    <div
+                      id={`service-panel-${service.id}`}
+                      role="region"
+                      aria-labelledby={`service-trigger-${service.id}`}
+                      className={styles.panel}
+                      hidden={!isOpen}
+                    >
+                      <p className={styles.description}>{service.description}</p>
+                      <div className={styles.detailGrid}>
+                        <div>
+                          <span className={styles.detailLabel}>What we deliver</span>
+                          <ul className={styles.deliverables}>
+                            {service.deliverables.map((item) => (
+                              <li key={item}>
+                                <Check size={15} aria-hidden="true" />
+                                <span>{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div>
+                          <span className={styles.detailLabel}>Typical stack & timing</span>
+                          <p className={styles.stackLine}>{service.stack.join(' · ')}</p>
+                          <p className={styles.timeline}>{service.timeline}</p>
+                          <p className={styles.outcome}>{service.outcome}</p>
+                          <Link
+                            href="/planner"
+                            scroll={false}
+                            className={styles.discussLink}
+                            onClick={() => chooseServiceForContact(service.id, service.shortTitle)}
+                          >
+                            Discuss {service.shortTitle}
+                            <ArrowRight size={16} aria-hidden="true" />
+                          </Link>
                         </div>
                       </div>
-                    )}
+                    </div>
                   </article>
                 );
               })}

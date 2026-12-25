@@ -3,18 +3,80 @@ import Link from 'next/link';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { ContactForm } from '@/components/ContactForm';
+import { SITE_NAME, SITE_OG_ALT, SITE_URL, absoluteUrl, serializeJsonLd } from '@/lib/seo';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
-  title: 'Contact — AI Dev Studio',
+  title: 'Contact',
   description:
     'Send AI Dev Studio a short brief and get architecture direction, phased milestones and a transparent cost shape. Replied to by the engineers who would build it.',
+  alternates: {
+    canonical: '/contact',
+  },
   openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: absoluteUrl('/contact'),
+    siteName: SITE_NAME,
     title: 'Contact — AI Dev Studio',
     description:
       'Tell us about the workflow, product or bottleneck you want to automate. An engineer reads every brief.',
-    type: 'website',
+    images: [
+      {
+        url: absoluteUrl('/opengraph-image'),
+        width: 1200,
+        height: 630,
+        alt: SITE_OG_ALT,
+      },
+    ],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Contact — AI Dev Studio',
+    description:
+      'Tell us about the workflow, product or bottleneck you want to automate. An engineer reads every brief.',
+    images: [
+      {
+        url: absoluteUrl('/twitter-image'),
+        width: 1200,
+        height: 630,
+        alt: SITE_OG_ALT,
+      },
+    ],
+  },
+};
+
+const contactJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ContactPage',
+      '@id': `${absoluteUrl('/contact')}#contactpage`,
+      url: absoluteUrl('/contact'),
+      name: 'Contact — AI Dev Studio',
+      description:
+        'Send AI Dev Studio a short brief and get architecture direction, phased milestones and a transparent cost shape.',
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: { '@id': `${SITE_URL}/#organization` },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: SITE_URL,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Contact',
+          item: absoluteUrl('/contact'),
+        },
+      ],
+    },
+  ],
 };
 
 const facts = [
@@ -48,6 +110,10 @@ const inclusions = [
 export default function ContactPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(contactJsonLd) }}
+      />
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
