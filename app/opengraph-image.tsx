@@ -143,7 +143,7 @@ export default function OpenGraphImage() {
           </div>
 
           <div style={{ fontSize: 17, color: '#8ab2d1', fontWeight: 600 }}>
-            ai-dev-studio-roan.vercel.app
+            ai-dev-studioo.vercel.app
           </div>
         </div>
       </div>

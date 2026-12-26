@@ -124,6 +124,13 @@
   font-size: 12px;
 }
 
+.legalLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+}
+
 .bottomBar a {
   display: inline-flex;
   min-height: 44px;

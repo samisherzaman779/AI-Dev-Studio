@@ -129,7 +129,11 @@ export function SiteFooter() {
       <div className="site-container">
         <div className={styles.bottomBar}>
           <span>© 2026 AI DEV STUDIO. ALL RIGHTS RESERVED.</span>
-          <Link href="/">BACK TO TOP ↑</Link>
+          <div className={styles.legalLinks}>
+            <Link href="/privacy">PRIVACY POLICY</Link>
+            <Link href="/terms">TERMS OF SERVICE</Link>
+            <Link href="/">BACK TO TOP ↑</Link>
+          </div>
         </div>
       </div>
     </footer>

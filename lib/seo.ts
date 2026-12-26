@@ -7,7 +7,7 @@
 export const SITE_URL = (
   process.env.SITE_URL?.trim() ||
   process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-  'https://ai-dev-studio-roan.vercel.app'
+  'https://ai-dev-studioo.vercel.app'
 ).replace(/\/+$/, '');
 
 export const GOOGLE_SITE_VERIFICATION =

@@ -4,8 +4,10 @@
 
 ## Primary Pages
 
-- [Home](https://ai-dev-studio-roan.vercel.app/): Overview, interactive Agent Lab simulator, 6 core AI engineering services, 3 reference architecture blueprints, delivery process, technology stack, FAQs, and project scope planner.
-- [Contact](https://ai-dev-studio-roan.vercel.app/contact): Send a project brief directly to the engineering team for architecture direction, phased milestones, and transparent commercial range.
+- [Home](https://ai-dev-studioo.vercel.app/): Overview, interactive Agent Lab simulator, 6 core AI engineering services, 3 reference architecture blueprints, delivery process, technology stack, FAQs, and project scope planner.
+- [Contact](https://ai-dev-studioo.vercel.app/contact): Send a project brief directly to the engineering team for architecture direction, phased milestones, and transparent commercial range.
+- [Privacy Policy](https://ai-dev-studioo.vercel.app/privacy): How AI Dev Studio handles inquiries, chat messages, analytics, and privacy rights.
+- [Terms of Service](https://ai-dev-studioo.vercel.app/terms): Terms governing use of the website, project planner estimates, and AI assistant widget.
 
 ## Core Services
 
@@ -31,6 +33,6 @@
 ## Contact
 
 - Email: agent.ai.dev.studio@gmail.com
-- Website: https://ai-dev-studio-roan.vercel.app
-- Contact form: https://ai-dev-studio-roan.vercel.app/contact
+- Website: https://ai-dev-studioo.vercel.app
+- Contact form: https://ai-dev-studioo.vercel.app/contact
 - Delivery model: Remote, working worldwide (reply window: 1–2 business days)
