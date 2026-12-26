@@ -18,7 +18,7 @@ export const GOOGLE_SITE_VERIFICATION =
 export const BING_SITE_VERIFICATION =
   process.env.BING_SITE_VERIFICATION?.trim() ||
   process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim() ||
-  '';
+  '96369CA413419565DC8092DF14C248B2';
 
 export const SITE_NAME = 'AI Dev Studio';
 export const SITE_SHORT_NAME = 'AI Dev';
