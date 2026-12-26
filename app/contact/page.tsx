@@ -9,7 +9,7 @@ import styles from './page.module.css';
 export const metadata: Metadata = {
   title: 'Contact',
   description:
-    'Send AI Dev Studio a short brief and get architecture direction, phased milestones and a transparent cost shape. Replied to by the engineers who would build it.',
+    'Send AI Dev Studio a project brief for architecture direction, phased milestones, and a transparent cost range—answered directly by engineers.',
   alternates: {
     canonical: '/contact',
   },

@@ -26,7 +26,7 @@ export const SITE_TAGLINE = 'Agentic AI, RAG & Custom AI Engineering';
 export const SITE_TITLE = `${SITE_NAME} — ${SITE_TAGLINE}`;
 export const SITE_OG_TITLE = `${SITE_NAME} — AI systems built to do real work.`;
 export const SITE_DESCRIPTION =
-  'AI Dev Studio builds production-ready AI agents, custom chatbots, RAG systems, workflow automation, Python backends, web scraping, and API integrations for teams worldwide.';
+  'AI Dev Studio builds production AI agents, custom chatbots, RAG systems, workflow automation, Python backends, web scraping, and API integrations.';
 export const SITE_OG_DESCRIPTION =
   'An AI engineering studio building agentic systems, RAG pipelines, chatbots, automation, and Python software for production.';
 export const SITE_OG_ALT =
